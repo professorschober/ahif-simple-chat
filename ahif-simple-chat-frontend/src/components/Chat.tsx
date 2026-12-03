@@ -124,7 +124,7 @@ const Chat = () => {
             <Box component="form" onSubmit={sendMessage}>
                 <TextField label="Nachricht" value={text}
                            onChange={(e) => setText(e.target.value)} />
-                <TextField label="Empf�ngername" value={recipient}
+                <TextField label="Empfängername" value={recipient}
                            onChange={(e) => setRecipient(e.target.value)} />
                 <Button type="submit">Privat senden</Button>
                 <Button type="button" onClick={sendBroadcast}>An alle senden</Button>
