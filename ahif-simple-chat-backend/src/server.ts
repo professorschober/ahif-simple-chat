@@ -64,13 +64,16 @@ wss.on("connection", (ws: WebSocket /*, req: Request */) => {
                     text: msg.text
                 };
                 for (const [targetSocket, person] of clients) {
-                    console.log("targetSocket: ", targetSocket);
-                    console.log("person: ", person);
+                    //console.log("targetSocket: ", targetSocket);
+                    //console.log("person: ", person);
                     console.log("msg.to: ", msg.to);
-                    console.log("ws: ", ws);
+                    //console.log("ws: ", ws);
                     const isRecipient = person.name === msg.to;
                     const isSender = targetSocket === ws;
+                    console.log("isRecipient", isRecipient);
+                    console.log("isSender", isSender);
                     if (isRecipient || isSender) {
+                        console.log("reply", reply);
                         send(targetSocket, reply);
                     }
                 }
